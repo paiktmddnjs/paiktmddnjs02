@@ -1,0 +1,97 @@
+package JDBC연결;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.List;
+
+import 카페키오스크프로그램.Cart;
+import 카페키오스크프로그램.CartItem;
+import 카페키오스크프로그램.Member;
+import 카페키오스크프로그램.Order;
+
+import static JDBC연결.DBUtil.getConnection;
+import static JDBC연결.DBUtil.close;
+
+public class MemberService {
+	private MemberDao memberDao = new MemberDao();
+	private OrderDAO orderDAO = new OrderDAO();
+	private Cart cart = new Cart();
+	private int totalPrice;
+
+	// 전화번호로 회원 조회, 없으면 신규 회원 생성 후 반환
+	public Member getOrCreateMember(String phoneNumber) throws SQLException {
+		Connection conn = getConnection();
+		Member member = memberDao.selectMember(conn, phoneNumber);
+
+		if (member == null) { // 신규 회원 생성
+			member = new Member(phoneNumber, 0, false);
+			memberDao.insertMember(conn, member);
+		}
+		close(conn);
+		return member;
+	}
+
+	// 회원에게 도장 추가, 8개 도장 시 쿠폰 지급 및 도장 초기화
+	public void stampMember(String phoneNumber) throws SQLException {
+		Connection conn = getConnection();
+		Member member = memberDao.selectMember(conn, phoneNumber);
+
+		if (member != null && !member.hasCoupon()) {
+			member.setStampCount(member.getStampCount() + 1);
+
+			if (member.getStampCount() >= 8) {
+				member.setStampCount(0);
+				member.setHasCoupon(true);
+				System.out.println("🎉 도장 8개 모음! 무료 음료 쿠폰이 지급되었습니다!");
+			}
+			memberDao.updateMember(conn, member);
+		}
+		close(conn);
+	}
+
+	// 쿠폰 사용 (사용 성공 시 true 반환, 실패 시 false)
+	public boolean useCoupon(String phoneNumber) throws SQLException {
+
+		Connection conn = getConnection();
+
+		Member member = memberDao.selectMember(conn, phoneNumber);
+
+		if (member != null) {
+
+			member.setHasCoupon(false);
+			memberDao.updateMember(conn, member);
+			close(conn);
+			return true;
+
+		} else {
+
+			close(conn);
+			return false;
+
+		}
+	}
+
+	public void processPayment(String phone, List<CartItem> items) {
+
+		Connection conn = getConnection();
+
+		// 총 금액 계산
+
+		for (CartItem item : items) {
+			totalPrice += item.getTotalPrice();
+		}
+
+		// 주문 객체 생성
+		Order order = new Order(phone, new java.util.Date(), items.toString(), totalPrice, "PAID");
+
+		// 주문 DB 저장
+		try {
+			orderDAO.insertOrder(conn, order);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+	}
+
+}

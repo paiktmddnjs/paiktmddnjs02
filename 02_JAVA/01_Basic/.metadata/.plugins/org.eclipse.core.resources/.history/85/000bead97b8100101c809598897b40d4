@@ -1,0 +1,12 @@
+package com.kh.example.gearrent;
+
+import java.time.LocalDate;
+
+public class Loan {
+
+	private String itemId;
+	private String memberId;
+	private LocalDate loanDate;
+	private LocalDate dueDate;
+	private LocalDate returnedDate;
+}

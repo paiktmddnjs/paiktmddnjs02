@@ -1,0 +1,23 @@
+package com.kh.compara;
+
+class Student implements Comparable<Student> {
+	String name;
+	int score;
+	int age;
+
+	Student(String name, int score) {
+		this.name = name;
+		this.score = score;
+	}
+
+	@Override
+	public int compareTo(Student other) {
+		// this가 작으면 음수, 같으면 0, 크면 양수
+		return this.score - other.score;
+	}
+
+	@Override
+	public String toString() {
+		return name + " (" + age + ") : " + score;
+	}
+}

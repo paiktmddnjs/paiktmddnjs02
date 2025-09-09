@@ -1,0 +1,11 @@
+package com.kh.example.exception1;
+
+import java.util.Scanner;
+
+public class CharacterMenu {
+
+	public void menu() {
+
+		Scanner sc = new Scanner(System.in);
+	}
+}

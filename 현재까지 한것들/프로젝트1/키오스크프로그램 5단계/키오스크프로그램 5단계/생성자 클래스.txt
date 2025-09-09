@@ -1,0 +1,42 @@
+
+<CartItem>
+
+Menu menu : Menu 객체를 만들어준다
+int quantitiy; : 메뉴의 수량
+
+gette/setter 메소드
+String toString()
+
+
+<Menu>
+
+int id; : 메뉴의 구분번호
+String name : 메뉴이름
+String category; 메뉴의 종류 
+int price; : 메뉴의 가격
+
+getter/setter 메소드
+String toString()
+
+
+<Order>
+
+int OrderId; : 주문 번호
+String phone; : 주문자의 폰 번호
+Date orderDate; : 현재 날짜
+String ShowOrder; : 주문 정보
+double totalPrice; : 총액
+String status; : 계산 상태
+
+getter/setter 메소드
+
+
+<Member>
+
+String phoneNumber; : 주문자의 폰 번호
+int StampCount; : 주문자의 도장 개수
+boolean hasCoupon; : 주문자의 쿠폰 소지여부
+
+getter/setter 메소드
+
+String toString()

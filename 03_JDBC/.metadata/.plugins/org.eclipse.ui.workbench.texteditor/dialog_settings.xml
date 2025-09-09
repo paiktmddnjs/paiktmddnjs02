@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="true"/>
+		<list key="findhistory">
+			<item value="showCart"/>
+			<item value="주문"/>
+			<item value="c."/>
+			<item value="yes"/>
+			<item value="cart"/>
+			<item value="process"/>
+			<item value="private"/>
+			<item value="PWd"/>
+			<item value="JOptionPane.YES"/>
+			<item value="add"/>
+			<item value="menuStr"/>
+			<item value="emp"/>
+			<item value="rem"/>
+			<item value="service"/>
+			<item value="MemberService"/>
+		</list>
+		<list key="replacehistory">
+			<item value="c.getCart()"/>
+			<item value="public"/>
+			<item value="menuService"/>
+			<item value="Service"/>
+			<item value="카페키오스크프로그램"/>
+			<item value="Pwd"/>
+		</list>
+	</section>
+</section>

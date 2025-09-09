@@ -1,0 +1,19 @@
+package com.kh.example.gearrent;
+
+public class Camera extends Device {
+
+	public int getBorrowLimitDays() {
+
+		if ("Camera".equals(category)) {
+
+			int borrowCats = 7;
+
+		}
+	}
+
+	public int calcLateFeed(d) {
+		
+	int FinaloverFee = 300 * d;
+		return FinaloverFee;
+	}
+}

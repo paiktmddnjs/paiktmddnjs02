@@ -1,0 +1,22 @@
+package com.kh.example.collection3;
+
+import java.util.HashMap;
+
+import com.kh.example.collection1.Music;
+
+public class MemberController {
+
+	HashMap<String, Member> map = new HashMap<>();
+
+	private boolean joinMembership(String id, Member m) {
+
+		if (id == null || id.isEmpty()) {
+
+			map.put("default", new Member());
+			return false;
+		} else {
+			return true;
+		}
+
+	}
+}

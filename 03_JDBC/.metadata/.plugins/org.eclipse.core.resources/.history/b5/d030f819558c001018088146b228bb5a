@@ -1,0 +1,64 @@
+package Run;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class MenuTabbedUI extends JFrame {
+
+	public MenuTabbedUI() {
+		setTitle("메뉴 목록");
+		setSize(600, 400);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setLocationRelativeTo(null);
+
+		JTabbedPane tabbedPane = new JTabbedPane();
+
+		// 커피 메뉴 탭
+		JPanel coffeePanel = createMenuPanel(new String[] { "아메리카노 : 4000원", "카페 라떼 : 4500원", "카푸치노 : 4500원",
+				"바닐라 라떼 : 5000원", "카페 모카 : 5000원", "캐러멜 마키아토 : 5500원", "에스프레소 : 5500원" });
+
+		// 티 메뉴 탭
+		JPanel teaPanel = createMenuPanel(new String[] { "밀크 티 : 4000원", "녹차 : 4500원", "로즈 마리 : 4500원", "자스민 : 5000원",
+				"페퍼 민트 : 5000원", "유자차 : 5500원", "레몬 티 : 5500원" });
+
+		// 논커피 메뉴 탭
+		JPanel nonCoffeePanel = createMenuPanel(new String[] { "레몬 아이스티 : 4000원", "미숫가루 : 4500원", "밀크 티 라떼 : 4500원",
+				"말차 라떼 : 5000원", "초코 라떼 : 5000원", "딸기 라떼 : 5500원" });
+
+		// 탭에 추가
+		tabbedPane.addTab("☕ 커피", coffeePanel);
+		tabbedPane.addTab("🍵 티", teaPanel);
+		tabbedPane.addTab("🥤 논커피", nonCoffeePanel);
+
+		add(tabbedPane, BorderLayout.CENTER);
+
+		// 하단 버튼
+		JPanel bottomPanel = new JPanel();
+		JButton backButton = new JButton("뒤로가기");
+		JButton payButton = new JButton("결제하기");
+
+		bottomPanel.add(backButton);
+		bottomPanel.add(payButton);
+
+		add(bottomPanel, BorderLayout.SOUTH);
+	}
+
+	// 메뉴 버튼을 생성하는 공통 메서드
+	private JPanel createMenuPanel(String[] items) {
+		JPanel panel = new JPanel();
+		panel.setLayout(new GridLayout(0, 2, 10, 10)); // 2열, 자동 행 수
+		for (String item : items) {
+			panel.add(new JButton(item));
+		}
+		return panel;
+	}
+
+	public static void main(String[] args) {
+		SwingUtilities.invokeLater(new Runnable() {
+			@Override
+			public void run() {
+				new MenuTabbedUI().setVisible(true);
+			}
+		});
+	}
+}

@@ -1,0 +1,54 @@
+package com.kh.collection.list;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Run {
+
+	/*
+	 * --- 컬렉션 --- 자료구조 개념이 내장되어있는 클래스로 자바에서 제공하는 라이브러리
+	 * 
+	 * - 자료구조 : 데이터를 보다 효율적으로 관리(추가, 삭제, 조회, 정렬, 수정) 할수 있도록 해주는 구조
+	 * 
+	 * 
+	 * 
+	 */
+
+	public static void main(String[] args) {
+
+		// List(순서O , 중복 허용)
+		// ArrayList(배열기반), LinkedList(노드 기반), Vector, Stack(Vector기반 LIFO구조)
+
+		List list = new ArrayList(); // 크기를 지정하지 않아도 됨.
+
+		System.out.println(list); // 빈 배열 상태
+
+		// 1. add(E e) : 리스트 공간 끝에 전달된 데이터를 추가
+		list.add(new Human("이무진", 25));
+		list.add(new String("이무진")); // 여러타입을 저장할수 있음.
+		list.add(new Human("이무진", 25));
+		list.add(new Human("임채현", 27));
+
+		System.out.println(list);
+
+		// 지정된 크기보다 더 많이 넣어도 추가해도 에러가 발생하지 않음. 장점1 크기제약X
+		// 다양한 타입의 데이터를 담을 수 있음. 장점2 여러타입 보관가능
+
+		// 2.add(int index ,E e): 직접 인덱스를 지정해서 해당 위치에 데이터르 추가
+		list.add(1, new Human("최지원", 20));
+		System.out.println(list);
+
+		// 3.remove(int index) : 해당 인덱스 위치의 데이터를 삭제시켜주는 메서드
+		list.remove(1);
+		System.out.println(list);
+
+		// 4.remove(E e) : 객체를 직접 지정해서 삭제
+		list.remove("이무진");
+		System.out.println(list);
+
+		// 5.set(int index, E e);
+		list.set(0, new Human("임재현", 27));
+		System.out.println(list);
+	}
+
+}

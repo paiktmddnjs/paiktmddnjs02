@@ -1,0 +1,37 @@
+package com.kh.example.collection2;
+
+import java.util.Scanner;
+
+import com.kh.example.collection1.MusicController;
+
+public class LotteryMenu {
+
+	Scanner sc = new Scanner(System.in);
+	LotteryController ls = new LotteryController();
+
+	public void mainMenu() {
+		System.out.println("========== KH 추첨 프로그램 ==========");
+		while (true) {
+
+			System.out.println("=====***** 메인 메뉴 *****===== \r\n" + "1. 추첨 대상 추가 \r\n" + "2. 추첨 대상 삭제 \r\n"
+					+ "3. 당첨 대상 확인 \r\n" + "4. 정렬된 당첨 대상 확인 \r\n" + "5. 당첨 대상 검색 \r\n" + "9. 종료 \r\n" + "메뉴 번호 입력 : ");
+			int num = sc.nextInt();
+			switch (num) {
+
+			case 1:
+				public void ls.insertObject();
+			case 2:
+			case 3:
+			case 4:
+			case 5:
+			case 9:
+				System.out.println("프로그램을 종료합니다!!");
+				return;
+			default:
+				System.out.println("잘못입력하셨습니다!");
+
+			}
+		}
+
+	}
+}

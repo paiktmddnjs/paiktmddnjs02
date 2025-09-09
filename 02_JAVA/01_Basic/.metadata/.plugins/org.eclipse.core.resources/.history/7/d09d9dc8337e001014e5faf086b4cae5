@@ -1,0 +1,13 @@
+package com.kh.generic;
+
+public class Run {
+
+	/*
+	 * 제네릭 제네릭을 사용하지 않고 Object와 같은 넑은 범위를 수용할 수 있는 필드 변수의 타입을 사용시 -> 형변환 필요, 런타임 오류
+	 * 클래스나 메서드가 사용할 데이터타입을 컴파일 시점에 지정할 수 있도록 지원하는 문법 -> 매개타입(객체 생성시 타입을 전달받아 결정)
+	 */
+
+	public static void main(String[] args) {
+
+	}
+}

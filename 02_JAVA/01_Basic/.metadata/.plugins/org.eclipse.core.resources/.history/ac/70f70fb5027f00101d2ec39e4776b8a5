@@ -1,0 +1,43 @@
+package com.kh.example.collection2;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Random;
+
+import com.kh.example.collection1.Music;
+
+public class LotteryController {
+
+	private HashSet<Lottery> lottery = new HashSet<>();
+	private HashSet<Lottery> win = new HashSet<>();
+
+	public boolean insertObject(Lottery l) {
+
+		return lottery.add(l);
+
+	}
+
+	public boolean deleteObject(Lottery l) {
+
+		return lottery.remove(l);
+
+	}
+
+	public HashSet<Lottery> winObject() {
+
+		List<Lottery> list = new ArrayList<>(win);
+		if (win.isEmpty() || count <= 0) {
+			return selected;
+		}
+		Collections.shuffle(list);
+
+		// 최대 count개만큼 추출
+		for (int i = 0; i < Math.min(count, list.size()); i++) {
+			selected.add(list.get(i));
+		}
+
+		return selected;
+	}
+}

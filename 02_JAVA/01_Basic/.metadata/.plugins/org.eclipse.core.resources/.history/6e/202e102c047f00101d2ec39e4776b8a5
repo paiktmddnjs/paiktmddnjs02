@@ -1,0 +1,22 @@
+package com.kh.example.collection2;
+
+import java.util.Scanner;
+
+import com.kh.example.collection1.MusicController;
+
+public class LotteryMenu {
+
+	Scanner sc = new Scanner(System.in);
+	LotteryController ls = new LotteryController();
+
+	public void mainMenu() {
+		while (true) {
+
+			int num = sc.nextInt();
+			switch (num) {
+
+			}
+		}
+
+	}
+}

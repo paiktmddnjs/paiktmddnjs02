@@ -1,0 +1,37 @@
+package com.kh.example.api;
+
+import java.util.StringTokenizer;
+
+public class TokenController {
+
+	public TokenController() {
+
+	}
+
+	public String[] afterToken(String str) {
+
+		StringTokenizer stn = new StringTokenizer(str, " ");
+		String[] strArr = null;
+		int size = stn.countTokens();
+		for (int i = 0; i < size; i++) {
+
+			strArr[i] = stn.nextToken();
+		}
+
+		return strArr;
+	}
+
+	public String firstCap(String input) {
+
+		return Character.toUpperCase(input.charAt(0)) + input.substring(1);
+
+	}
+	
+	public int findChar(String input, char one) {
+		
+		StringTokenizer stn = new StringTokenizeer(str, "one");
+		
+		int TokenCount = stn.countToken();
+	}
+
+}

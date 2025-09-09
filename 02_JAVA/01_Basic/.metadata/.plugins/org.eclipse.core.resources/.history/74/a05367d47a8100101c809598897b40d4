@@ -1,0 +1,12 @@
+package com.kh.example.gearrent;
+
+public class Camera extends Device {
+	public int getBorrowLimitDays() {
+		return 7; // 카메라는 고정 7일
+	}
+
+	@Override
+	public int calcLateFee(int overdueDays) {
+		return 300 * overdueDays;
+	}
+}

@@ -1,0 +1,12 @@
+package com.kh.api;
+
+import java.util.Date;
+
+public class DataAPI {
+
+	public void method() {
+		Date date1 = new Date();
+
+		System.out.println(date1);
+	}
+}

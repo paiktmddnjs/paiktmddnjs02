@@ -1,0 +1,110 @@
+package ButtonDialog;
+
+import javax.swing.*;
+
+import Controller.Controller;
+import Service.MenuService;
+
+import VO.Menu;
+
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import java.util.List;
+
+public class MenuTabbedUI extends JFrame {
+	MenuService mn = new MenuService();
+
+	// 커피 메뉴 탭
+	public JPanel createMenuPanel(List<Menu> menus, JPanel menuPanel, Controller c) {
+		JPanel panel = new JPanel();
+		panel.setLayout(new GridLayout(0, 2, 10, 10)); // 2열, 자동 행 수
+
+		for (Menu m : menus) {
+			if ("커피".equals(m.getCategory())) {
+				JButton btnmenu = new JButton(m.toString());
+
+				btnmenu.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent e) {
+						QuantityDialog qDialog = new QuantityDialog(menuPanel, m.getName());
+						qDialog.setVisible(true);
+
+						int quantity = qDialog.getQuantity();
+						if (quantity > 0) {
+							c.cart.addItem(m, quantity);
+							JOptionPane.showMessageDialog(menuPanel, m.getName() + " x " + quantity + " 담았습니다!");
+						} else {
+							JOptionPane.showMessageDialog(menuPanel, "수량 선택이 취소되었습니다.");
+						}
+					}
+				});
+
+				panel.add(btnmenu);
+			}
+		}
+
+		return panel;
+	}
+
+	// 티 메뉴 탭
+	public JPanel teaPanel(List<Menu> menus, JPanel menuPanel, Controller c) {
+		JPanel panel = new JPanel();
+		panel.setLayout(new GridLayout(0, 2, 10, 10)); // 2열, 자동 행 수
+
+		for (Menu m : menus) {
+			if ("tea".equals(m.getCategory())) {
+				JButton btnmenu = new JButton(m.toString());
+
+				btnmenu.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent e) {
+						QuantityDialog qDialog = new QuantityDialog(menuPanel, m.getName());
+						qDialog.setVisible(true);
+
+						int quantity = qDialog.getQuantity();
+						if (quantity > 0) {
+							c.cart.addItem(m, quantity);
+							JOptionPane.showMessageDialog(menuPanel, m.getName() + " x " + quantity + " 담았습니다!");
+						} else {
+							JOptionPane.showMessageDialog(menuPanel, "수량 선택이 취소되었습니다.");
+						}
+					}
+				});
+
+				panel.add(btnmenu);
+			}
+		}
+		return panel;
+	}
+
+	public JPanel nonCoffeePanel(List<Menu> menus, JPanel menuPanel, Controller c) {
+		JPanel panel = new JPanel();
+		panel.setLayout(new GridLayout(0, 2, 10, 10)); // 2열, 자동 행 수
+
+		for (Menu m : menus) {
+			if ("non-Coffee".equals(m.getCategory())) {
+				JButton btnmenu = new JButton(m.toString());
+
+				btnmenu.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent e) {
+						QuantityDialog qDialog = new QuantityDialog(menuPanel, m.getName());
+						qDialog.setVisible(true);
+
+						int quantity = qDialog.getQuantity();
+						if (quantity > 0) {
+							c.cart.addItem(m, quantity);
+							JOptionPane.showMessageDialog(menuPanel, m.getName() + " x " + quantity + " 담았습니다!");
+						} else {
+							JOptionPane.showMessageDialog(menuPanel, "수량 선택이 취소되었습니다.");
+						}
+					}
+				});
+
+				panel.add(btnmenu);
+			}
+		}
+		return panel;
+
+	}
+
+}

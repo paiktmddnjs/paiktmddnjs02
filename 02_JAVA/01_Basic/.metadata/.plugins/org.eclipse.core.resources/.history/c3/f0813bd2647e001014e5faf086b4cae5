@@ -1,0 +1,61 @@
+package com.kh.example.collection1;
+
+import java.util.Objects;
+
+import com.kh.collection.list.Human;
+
+public class Music<Music> {
+
+	private String title;
+	private String singer;
+
+	public Music() {
+
+	}
+
+	public Music(String title, String singer) {
+		super();
+		this.title = title;
+		this.singer = singer;
+	}
+
+	public String getTitle() {
+		return title;
+	}
+
+	public void setTitle(String title) {
+		this.title = title;
+	}
+
+	public String getSinger() {
+		return singer;
+	}
+
+	public void setSinger(String singer) {
+		this.singer = singer;
+	}
+
+	public String toString() {
+
+		return title + singer;
+
+	}
+
+	public int hashCode() {
+		return Objects.hash(title, singer);
+	}
+
+	public boolean equals(Object obj) {
+		if (obj instanceof Human) {
+			Music h = (Music) obj;
+			return this.title.equals(((Object) h).getTitle()) && this.singer == ((Object) h).getSinger();
+		}
+		return false;
+
+	}
+
+	public int compareTo(Object o) {
+		return this.title.compareToIgnoreCase(o);
+
+	}
+}

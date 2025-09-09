@@ -1,0 +1,31 @@
+package com.kh.compara;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import sun.java2d.opengl.WGLSurfaceData.WGLVSyncOffScreenSurfaceData;
+
+public class Run {
+
+	/*
+	 * - Comparable : 객체 스스로 기본 정렬 기준 제공
+	 * - Comparator : 필요한 때 외부에서 정렬 기준 주입ㄴ
+	 */
+	public static void main(String[] args) {
+		
+		
+		List<Student> list = new ArrayList();
+		list.add(new Student('철수 ', 80 ,18));
+		list.add(new Student('민수 ',90 ,15));
+		list.add(new Student('지수 ', 75 ,15));
+		list.add(new Student('지수 ', 75 ,16));
+		list.add(new Student('명수 ', 100 ,19));
+
+		
+		System.out.println("최초 저장 값 : ");
+		System.out.printlnlist();
+		
+		
+	}
+
+}

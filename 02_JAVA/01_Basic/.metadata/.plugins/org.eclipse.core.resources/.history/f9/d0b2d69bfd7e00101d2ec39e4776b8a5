@@ -1,0 +1,40 @@
+package com.kh.example.collection2;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Random;
+
+import com.kh.example.collection1.Music;
+
+public class LotteryController {
+
+	private HashSet<Lottery> lottery = new HashSet<>();
+	private HashSet<Lottery> win = new HashSet<>();
+
+	public boolean insertObject(Lottery l) {
+
+		return lottery.add(l);
+
+	}
+
+	public boolean deleteObject(Lottery l) {
+
+		return lottery.remove(l);
+
+	}
+	
+	
+	
+	
+	public HashSet<Lottery> winObject() { 
+		
+		if(win.isEmpty()) {
+			return null;
+		}
+		
+		List<Lottery> list = new ArrayList<>(win);
+		Random rand = new Random();
+		 return list.get(rand.nextInt(list.size()));
+	}
+}

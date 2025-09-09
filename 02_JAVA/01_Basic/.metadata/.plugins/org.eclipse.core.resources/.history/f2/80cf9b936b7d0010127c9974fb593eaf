@@ -1,0 +1,38 @@
+package com.kh.io2;
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class ServerStream {
+
+	/*
+	 * 보조스트림 외부매체와 직접 연결되지 않고, 기반스트림을 감싸서 기능/성능을 높여줌 ex) new BufferedWriter(new
+	 * FileWriter(경로)); FileWriter : 파일을 직접적으로 연결해서 2바이트 단위로 출력할 수 있는 기반 스트림
+	 * BufferedWriter : 편의성과 속도향샹에 도움을 주는 보조 스트림(기반스트림없이 사용불가)
+	 */
+
+	// 프로그램 -> 파일(출력)
+
+	public void fileSave() {
+		try {
+			BufferedWriter bw = new BufferedWriter(new FileWriter("1_buffer.txt"));
+			/*
+			 * //1. 기반스트림 생성 FileWriter fw = new FileWriter("1_buffer.txt");
+			 * 
+			 * //2. 보조스트림 생성시 기반스트림 객체를 전달하여 생성 BufferedWriter bw = new BufferedWriter(fw);
+			 * fw.close();
+			 */
+
+			bw.write("안녕하세요");
+			bw.write("반갑습니다.");
+			bw.newLine();
+			bw.write("끝");
+
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+	}
+
+}

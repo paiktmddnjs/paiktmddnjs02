@@ -1,0 +1,17 @@
+package com.kh.generic;
+
+public class Box<T> {
+	private T value;
+	private T[] arr;
+
+	public Box() {
+		super();
+	}
+	
+	public Box(T value, T[] arr) {
+		super();
+		this.value = value;
+		this.arr = arr;
+	}
+
+}

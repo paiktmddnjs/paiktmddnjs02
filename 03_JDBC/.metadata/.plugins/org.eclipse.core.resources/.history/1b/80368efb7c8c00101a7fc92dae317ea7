@@ -1,0 +1,15 @@
+package UI;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class KioskMain {
+	public static void main(String[] args) {
+		List<MenuItem> cart = new ArrayList<>();
+		cart.add(new MenuItem("불고기버거", 2, 4500));
+		cart.add(new MenuItem("콜라", 1, 1500));
+		cart.add(new MenuItem("감자튀김", 1, 2000));
+
+		CartUI.showCart(cart);
+	}
+}

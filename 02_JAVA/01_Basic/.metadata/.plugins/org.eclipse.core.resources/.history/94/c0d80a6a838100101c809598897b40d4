@@ -1,0 +1,61 @@
+package com.kh.example.gearrent;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
+
+public class GearRentController {
+
+	private HashMap<String, Device> catalog = new HashMap<>();
+	private HashMap<String, Member> members = new HashMap<>();
+	private HashMap<String, Loan> activeLoans = new HashMap<>();
+
+	public boolean addDevice(Device device) {
+
+		if (catalog.containsKey(device))
+			return false;
+		else
+			return false;
+	}
+
+	public boolean addMember(Member member) {
+
+		if (members.containsKey(member)) {
+
+			members.put(null, member);
+
+			return true;
+		} else {
+			return false;
+		}
+
+	}
+
+	public Loan borrow(String memberId, String itemId, LocalDate today) {
+
+		Device item = catalog.get(itemId);
+
+		// 2. 대여 가능 일수 계산
+		int limitDays = item.getBorrowLimitDays();
+
+		// 3. 반납 예정일 계산
+		LocalDate dueDate = today.plusDays(limitDays);
+		item.borrowCount++;
+
+		// 4. Loan 객체 생성 및 반환
+		return new Loan();
+
+	}
+
+	public int returnItem(String itemId, LocalDate today) {
+		 Loan loan;
+		// 1. 반납일 기록
+		 activeLoans.setReturnedDate(today);
+
+	    // 2. 연체일 계산 (dueDate와 today 차이, 음수면 0)
+	    long diff = ChronoUnit.DAYS.between(loan.getDueDate(), today);
+	    int overdueDays = (int) Math.max(0, diff);
+
+	    return overdueDays;
+	}
+}

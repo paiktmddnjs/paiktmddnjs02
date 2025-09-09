@@ -1,0 +1,19 @@
+package com.kh.io1;
+
+public class Run {
+
+	
+	
+	/*
+	 * 간단하게 파일/폴더 생성, 정보 확인
+	 * java.io.File class를 이용하면 됨.
+	 * - 파일/폴더 경로를 포현하는 객체
+	 * 
+	 */
+public static void main(String[] args) {
+	
+	//1. 경로 지정없이 파일객체를 생성
+	File f1 = new File("test.txt");
+	
+}
+}

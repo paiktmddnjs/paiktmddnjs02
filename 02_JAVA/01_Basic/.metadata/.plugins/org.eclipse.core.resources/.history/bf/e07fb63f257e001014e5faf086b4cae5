@@ -1,0 +1,22 @@
+package com.kh.example.api;
+
+public class TokenController {
+
+	public TokenController() {
+
+	}
+
+	
+	
+	
+	
+	public String afterToken(String str) {
+		
+		return  input.replaceAll(" ", "/");
+		
+	}
+	
+	
+	
+	
+}

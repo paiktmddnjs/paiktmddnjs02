@@ -1,0 +1,11 @@
+package com.kh.example.api;
+
+import java.util.Scanner;
+
+public class TokenMenu {
+
+	
+	Scanner sc = new Scanner(System.in);
+	 TokenController tc = new TokenController();
+	
+}

@@ -1,0 +1,7 @@
+package com.kh.example.collection2;
+
+public class LotteryController {
+	
+	HashSet<lottery> lottery = new Lottery;
+
+}

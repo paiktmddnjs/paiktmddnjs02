@@ -1,0 +1,25 @@
+package com.kh.compara;
+
+class Student implements Comparable<Student> {
+	String name;
+	int score;
+	int age;
+
+	Student(String name, int score) {
+		this.name = name;
+		this.score = score;
+	}
+
+	
+	//정렬 기준 : 클래스가 책임지고 언제나 일괄되게 정렬을 함.
+	@Override
+	public int compareTo(Student other) {
+		// this가 작으면 음수, 같으면 0, 크면 양수
+		return this.score - other.score;
+	}
+
+	@Override
+	public String toString() {
+		return name + " (" + age + ") : " + score;
+	}
+}

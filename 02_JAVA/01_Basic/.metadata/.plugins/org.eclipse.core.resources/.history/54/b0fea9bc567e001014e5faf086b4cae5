@@ -1,0 +1,29 @@
+package com.kh.collection.map;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class Run {
+
+	/*
+	 * Map
+	 * key와 value를 싸으로 저장하는 자료주고
+	 * key는 중복붑ㄹ가, value는 중복가능
+	 * HasyMap(가장 보편적이고 속도향상) , LinkedHashMap(입력순서보장), TreeMap(정렬된 key 순서유지)
+	 *  
+	 *
+	 */
+	
+	
+	public static void main(String[] args) {
+	Map<Integer, Human> hMap = new HashMap<>();
+	
+	//1.put() map에 key,value쌍으로 값을 추가
+	hMap.put(10,  new Human("최지원",20));
+	hMap.put(10,  new Human("최지투",30));
+	hMap.put(10,  new Human("최지삼",40));
+	hMap.put(10,  new Human("최지사",50));
+
+	}
+
+}

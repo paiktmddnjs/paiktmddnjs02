@@ -1,0 +1,19 @@
+package com.kh.api;
+
+public class StringAPI {
+
+	public void method02() {
+
+		String str1 = new String("hello");
+		String str2 = new String("hello");
+
+		System.out.println(str1);
+		System.out.println(str2);
+
+// String 클래스에 toString메소두눈 이미 오버라이딩 되어있음
+// 그래서 참조변수 출력시 Object의 toString형삭(타입@주소16진수)이 아니라 String의 저장된 문자열이 반환됨.
+		
+		System.out.println("str1 == str2");
+		
+}
+}

@@ -1,0 +1,14 @@
+package com.kh.compara;
+
+public class Run {
+
+	/*
+	 * - Comparable : 객체 스스로 기본 정렬 기준 제공
+	 * - Comparator : 필요한 때 외부에서 정렬 기준 주입
+	 */
+	public static void main(String[] args) {
+		
+
+	}
+
+}

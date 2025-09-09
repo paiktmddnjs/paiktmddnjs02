@@ -1,0 +1,22 @@
+package com.kh.example.collection;
+
+public class Run {
+
+	
+	/*
+	 * 네트워크 : 여러대의 컴퓨터들이 연결되어있는 통신망
+	 * 
+	 * 
+	 * IP 주소 : 네트워크상에 각 컴퓨터들을 시별할수 있는 주소
+	 * port : 컴퓨터에서 응용프로그램을 시별하기위한 코드
+
+	 *서버 - 클라이언트 연결방식
+	 *
+	 */
+
+	
+	public static void main(String[] args) 
+	
+	}
+
+}

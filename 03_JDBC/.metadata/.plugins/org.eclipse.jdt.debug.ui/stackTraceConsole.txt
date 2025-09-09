@@ -1,0 +1,66 @@
+public void checkoutBybtnPay() {
+
+	if (currentMember == null) {
+		JOptionPane.showMessageDialog(null, "회원 로그인이 필요합니다.");
+		return;
+	}
+
+	if (cart.isEmpty()) {
+		JOptionPane.showMessageDialog(null, "장바구니가 비어 있습니다.");
+		return;
+	}
+
+	int total = cart.getTotalPrice();
+
+	boolean usedCoupon = false;
+
+	// 쿠폰이 있는 경우만 사용 여부 확인
+	if (currentMember.hasCoupon()) {
+		int result = JOptionPane.showConfirmDialog(null, "쿠폰을 사용하시겠습니까?", "쿠폰 사용", JOptionPane.YES_NO_OPTION);
+
+		if (result == JOptionPane.YES_OPTION) {
+			try {
+				boolean used = ms.useCoupon(currentMember.getPhoneNumber());
+
+				if (used) {
+					usedCoupon = true;
+
+					if (total > 5000) {
+						JOptionPane.showMessageDialog(null,
+								String.format("@@ 쿠폰 사용 완료! 할인된 총 결제액은 %,d원입니다!", total - 5000));
+					} else {
+						JOptionPane.showMessageDialog(null, "@@ 쿠폰 사용 완료! 무료 음료를 즐기세요!");
+					}
+
+					// 장바구니 비우기 (쿠폰 사용 시 결제 완료)
+					cart.clearCart();
+				} else {
+					JOptionPane.showMessageDialog(null, "쿠폰을 사용할 수 없습니다.");
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+	// 쿠폰을 사용하지 않은 경우 일반 결제 처리
+	if (!usedCoupon) {
+		JOptionPane.showMessageDialog(null, String.format("결제 금액: %,d원", total));
+	}
+
+	try {
+		ms.stampMember(currentMember.getPhoneNumber());
+		currentMember = ms.getOrCreateMember(currentMember.getPhoneNumber()); // 정보 갱신
+		ms.processPayment(currentMember.getPhoneNumber(), cart.getItems());
+		ms.selectOrderId(currentMember.getPhoneNumber());
+
+		JOptionPane.showMessageDialog(null, "결제를 완료했습니다! 감사합니다!");
+		JOptionPane.showMessageDialog(null, String.format("도장 개수: %d, 쿠폰 보유: %s",
+				currentMember.getStampCount(), currentMember.hasCoupon() ? "있음" : "없음"));
+
+		cart.clearCart(); // 장바구니 초기화
+
+	} catch (SQLException e) {
+		e.printStackTrace();
+	}
+}

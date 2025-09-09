@@ -1,0 +1,72 @@
+package com.kh.example.collection3;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+
+import com.kh.example.collection1.Music;
+
+public class MemberController {
+
+	HashMap<String, Member> map = new HashMap<>();
+
+	public boolean joinMembership(String id, Member m) {
+
+		if (id == null || id.isEmpty()) {
+
+			map.put("default", new Member());
+			return false;
+		} else {
+			return true;
+		}
+
+	}
+
+	public String logIn(String id, String password) {
+
+		String inputId = id;
+		String inputPw = password;
+
+		Member member = map.get(inputId);
+
+		if (member.getPassword().equals(inputPw)) {
+
+			return member.getName();
+		} else
+			return null;
+	}
+
+	public boolean changePassword(String id, String oldPw, String newPw) {
+
+		String inputId = id;
+		String inputPw = oldPw;
+		Member member = map.get(inputId);
+
+		if (member != null && member.getPassword().equals(inputPw)) {
+			member.setPassword(newPw);
+			return true;
+		} else
+			return false;
+	}
+
+	public void changeName(String id, String newname) {
+		String inputId = id;
+		Member member = map.get(inputId);
+		if (member != null) {
+			member.setName(newname);
+		}
+	}
+
+	public TreeMap<String, String> sameName(String name) {
+		String inputName;
+		Member member = map.get(inputName);
+		TreeMap<String, String> resultMap = new TreeMap<>();
+
+		for (Map.entry<String, Member> e : map.entrySet()) {
+			Member m = e.getValue();
+			if (member.getName().equals(name)) {
+				resultMap.put(member.getId(), member.getName());
+			}
+		}
+	}
+}

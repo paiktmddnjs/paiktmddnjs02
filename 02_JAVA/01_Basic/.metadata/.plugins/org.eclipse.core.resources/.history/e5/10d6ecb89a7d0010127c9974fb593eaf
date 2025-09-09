@@ -1,0 +1,24 @@
+package com.kh.api;
+
+public class MathAPI {
+
+	
+	
+	
+	
+	
+	
+	//java.lang.math
+	// 모든 필드 상수필드 , 모든 메서스가 static메서드다.
+	public void method() {
+		System.out.println("PI : " + Math.PI);
+		
+		
+		System.out.println("랜덤(0.00~0.99) : " + Math.random());
+	
+	
+	System.out.println("절댓값 :  " + Math.abs(-10.5));
+	System.out.println("올림: " + Marhground(10,10));;
+	
+	}
+}

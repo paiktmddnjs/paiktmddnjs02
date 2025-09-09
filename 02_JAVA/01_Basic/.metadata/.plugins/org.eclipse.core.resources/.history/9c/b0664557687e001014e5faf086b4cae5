@@ -1,0 +1,9 @@
+package com.kh.example.collection1;
+
+import java.util.Scanner;
+
+public class MusicView {
+	Scanner sc = new Scanner(System.in);
+	MusicController mc = new MusicController();
+
+}

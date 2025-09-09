@@ -1,0 +1,8 @@
+package com.kh.example.collection3;
+
+import java.util.HashMap;
+
+public class MemberController {
+
+	HashMap<String , Member> map = new HashMap();
+}

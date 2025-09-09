@@ -1,0 +1,9 @@
+package com.kh.example.gearrent;
+
+public class Camera extends Device {
+
+	public Device() {
+
+		this.super();
+	}
+}

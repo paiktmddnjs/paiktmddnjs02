@@ -1,0 +1,29 @@
+package UI;
+
+import java.util.List;
+
+public class CartUI {
+
+	public static void showCart(List<MenuItem> cartItems) {
+		System.out.println("\n======= 🛒 장바구니 =======");
+
+		if (cartItems == null || cartItems.isEmpty()) {
+			System.out.println("장바구니가 비어 있습니다.");
+			return;
+		}
+
+		int total = 0;
+		System.out.printf("%-5s %-15s %-8s %-8s\n", "No", "메뉴명", "수량", "금액");
+
+		int index = 1;
+		for (MenuItem item : cartItems) {
+			System.out.printf("%-5d %-15s %-8d %-8d\n", index++, item.getName(), item.getQuantity(),
+					item.getTotalPrice());
+			total += item.getTotalPrice();
+		}
+
+		System.out.println("------------------------------");
+		System.out.printf("총 결제 금액: %d원\n", total);
+		System.out.println("==============================\n");
+	}
+}

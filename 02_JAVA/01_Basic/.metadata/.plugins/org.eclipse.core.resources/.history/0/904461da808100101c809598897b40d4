@@ -1,0 +1,48 @@
+package com.kh.example.gearrent;
+
+import java.time.LocalDate;
+import java.util.HashMap;
+
+public class GearRentController {
+
+	private HashMap<String, Device> catalog = new HashMap<>();
+	private HashMap<String, Member> members = new HashMap<>();
+	private HashMap<String, Loan> activeLoans = new HashMap<>();
+
+	public boolean addDevice(Device device) {
+
+		if (catalog.containsKey(device))
+			return false;
+		else
+			return false;
+	}
+
+	public boolean addMember(Member member) {
+
+		if (members.containsKey(member)) {
+
+			members.put(null, member);
+
+			return true;
+		} else {
+			return false;
+		}
+
+	}
+
+	public Loan borrow(String memberId, String itemId, LocalDate today) {
+
+		Device item = catalog.get(itemId);
+
+		// 2. 대여 가능 일수 계산
+		int limitDays = item.getBorrowLimitDays();
+
+		// 3. 반납 예정일 계산
+		LocalDate dueDate = today.plusDays(limitDays);
+		catalog.borrowCount++;
+
+		// 4. Loan 객체 생성 및 반환
+		return new Loan(memberId, itemId, today, dueDate);
+
+	}
+}

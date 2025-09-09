@@ -1,0 +1,21 @@
+package com.kh.network;
+
+import java.util.Scanner;
+
+public class TCPClient {
+
+	public static void main(String[] args) {
+
+	Scanner sc = new Scanner(System.in);
+	
+	//요청하고자하는 서버의 위치를 알아야함
+	//ip + port 
+	String serverIP = "192.168.10.51";
+	int port = 3000;
+	
+	Socket socket = new Socket(serverIP, port);
+	
+	
+	
+	}
+}

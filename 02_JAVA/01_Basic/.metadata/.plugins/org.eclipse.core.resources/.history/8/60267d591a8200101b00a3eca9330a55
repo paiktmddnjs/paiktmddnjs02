@@ -1,0 +1,147 @@
+package com.kh.example.gearrent;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+
+public class GearRentController {
+
+	private HashMap<String, Device> catalog = new HashMap<>();
+	private HashMap<String, Member> members = new HashMap<>();
+	private HashMap<String, Loan> activeLoans = new HashMap<>();
+
+	public boolean addDevice(Device device) {
+		String id = device.getId();
+		if (catalog.containsKey(id)) {
+			return false;
+
+		} else
+
+		{
+			catalog.put(id, device);
+			return true;
+		}
+	}
+
+	public boolean addMember(Member member) {
+
+		String id = member.getId();
+		if (members.containsKey(id)) {
+			return false;
+
+		} else {
+			members.put(id, member);
+			return true;
+		}
+
+	}
+
+	public Loan borrow(String memberId, String itemId, LocalDate today) {
+
+		Device item = catalog.get(itemId);
+
+	
+		int limitDays = item.getBorrowLimitDays();
+
+		
+		LocalDate dueDate = today.plusDays(limitDays);
+		item.increaseBorrowCount();
+
+	
+		return new Loan(itemId, memberId, today, dueDate, null);
+
+	}
+
+	public int returnItem(String itemId, LocalDate today) {
+		Loan loan = null;
+		
+		loan.setReturnedDate(today);
+
+
+		long diff = ChronoUnit.DAYS.between(loan.getDueDate(), today);
+		int overdueDays = (int) Math.max(0, diff);
+
+		return overdueDays;
+	}
+
+	public int returnItemAndCalcFee(String itemId, LocalDate returnedDate) {
+		
+		Loan loan = activeLoans.get(itemId);
+		if (loan == null) {
+			throw new IllegalArgumentException("해당 itemId의 대여 기록이 없습니다.");
+		}
+
+	
+		long diffDays = ChronoUnit.DAYS.between(loan.getDueDate(), returnedDate);
+		int overdueDays = (int) Math.max(0, diffDays);
+
+		
+		Device device = catalog.get(itemId);
+		if (device == null) {
+			throw new IllegalStateException("대여 장비 정보가 없습니다.");
+		}
+
+
+		int lateFee = device.calcLateFee(overdueDays);
+
+		
+		activeLoans.remove(itemId);
+
+	
+		return lateFee;
+	}
+
+	public ArrayList<Device> findByTag(String tag) {
+
+		ArrayList<Device> result = new ArrayList<>();
+
+		if (tag == null) {
+			return result; // 빈 리스트 반환
+		}
+
+		for (Device device : catalog.values()) {
+			if (device.hasTag(tag)) {
+				result.add(device);
+			}
+		}
+
+		return result;
+	}
+
+	public ArrayList<Device> findByKeyword(String keyword) {
+		ArrayList<Device> result = new ArrayList<>();
+
+		if (keyword == null || keyword.isEmpty()) {
+			return result;
+
+		}
+
+		String lowerTag = keyword.toLowerCase();
+		for (Device device : catalog.values()) {
+
+			String name = device.getName().toLowerCase();
+			String category = device.getCategory().toLowerCase();
+
+			if (name.contains(lowerTag) || category.contains(lowerTag)) {
+				result.add(device);
+			}
+		}
+		return result;
+
+	}
+
+	public Collection getAllDevices() {
+
+		Collection<Device> readOnlyValues = Collections.unmodifiableCollection(catalog.values());
+		return readOnlyValues;
+	}
+
+	public Collection getActiveLoans() {
+		Collection<Loan> readOnlyValues = Collections.unmodifiableCollection(activeLoans.values());
+		return readOnlyValues;
+	}
+
+}

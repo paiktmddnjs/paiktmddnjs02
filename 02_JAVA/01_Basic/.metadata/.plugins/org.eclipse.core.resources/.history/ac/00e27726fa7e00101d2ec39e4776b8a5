@@ -1,0 +1,21 @@
+package com.kh.example.collection2;
+
+import java.util.HashSet;
+
+public class LotteryController {
+	
+	private HashSet<Lottery> lottery = new HashSet<>();
+	private HashSet<Lottery> win = new HashSet<>();
+	
+
+
+	public boolean insertObject(Lottery l) {
+			list.add(0, new Lottery());
+		
+		
+	}
+	
+
+
+}
+

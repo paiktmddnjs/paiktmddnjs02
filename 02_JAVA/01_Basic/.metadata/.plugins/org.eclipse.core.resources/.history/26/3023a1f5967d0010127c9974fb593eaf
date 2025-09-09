@@ -1,0 +1,16 @@
+package com.kh.api;
+
+import java.util.Date;
+
+public class DataAPI {
+
+	public void method() {
+		Date date1 = new Date();
+
+		System.out.println(date1.toString());
+		// 내가 원하는 날짜(2026년 3월 3일)로 세팅
+		// 1) 생성자를 통해서 생성
+		Data date2 = new Date();
+	
+	}
+}

@@ -1,0 +1,109 @@
+package ButtonDialog;
+
+import javax.swing.*;
+
+import Service.MenuService;
+import VO.Menu;
+import View.ViewMenu;
+
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.SQLException;
+import java.util.List;
+
+public class MenuTabbedUI extends JFrame {
+	MenuService mn = new MenuService();
+
+	public MenuTabbedUI() {
+		
+		ViewMenu.isGui = true;
+		List<Menu> menus = null;
+		
+		try {
+			menus = mn.getAllMenus();
+		} catch (SQLException e) {
+
+			e.printStackTrace();
+		}
+		setTitle("메뉴 목록");
+		setSize(900, 600);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setLocationRelativeTo(null);
+
+		JTabbedPane tabbedPane = new JTabbedPane();
+
+		// 커피 메뉴 탭
+		private JPanel createMenuPanel(List<Menu> menus, JPanel menuPanel, Cart c) {
+		    JPanel panel = new JPanel();
+		    panel.setLayout(new GridLayout(0, 2, 10, 10)); // 2열, 자동 행 수
+
+		    for (Menu m : menus) {
+		        JButton btnmenu = new JButton(m.toString());
+		        
+		        btnmenu.addActionListener(new ActionListener() {
+		            public void actionPerformed(ActionEvent e) {
+		                QuantityDialog qDialog = new QuantityDialog(menuPanel, m.getName());
+		                qDialog.setVisible(true);
+
+		                int quantity = qDialog.getQuantity();
+		                if (quantity > 0) {
+		                    c.cart.addItem(m, quantity);
+		                    JOptionPane.showMessageDialog(menuPanel, m.getName() + " x " + quantity + " 담았습니다!");
+		                } else {
+		                    JOptionPane.showMessageDialog(menuPanel, "수량 선택이 취소되었습니다.");
+		                }
+		            }
+		        });
+
+		        panel.add(btnmenu);
+		    }
+
+		    return panel;
+		}
+
+		// 티 메뉴 탭
+		JPanel teaPanel = createMenuPanel(new String[] { "밀크 티 : 4000원", "녹차 : 4500원", "로즈 마리 : 4500원", "자스민 : 5000원",
+				"페퍼 민트 : 5000원", "유자차 : 5500원", "레몬 티 : 5500원" });
+
+		// 논커피 메뉴 탭
+		JPanel nonCoffeePanel = createMenuPanel(new String[] { "레몬 아이스티 : 4000원", "미숫가루 : 4500원", "밀크 티 라떼 : 4500원",
+				"말차 라떼 : 5000원", "초코 라떼 : 5000원", "딸기 라떼 : 5500원" });
+
+		// 탭에 추가
+		tabbedPane.addTab("☕ 커피", coffeePanel);
+		tabbedPane.addTab("🍵 티", teaPanel);
+		tabbedPane.addTab("🥤 논커피", nonCoffeePanel);
+
+		add(tabbedPane, BorderLayout.CENTER);
+
+		// 하단 버튼
+		JPanel bottomPanel = new JPanel();
+		JButton backButton = new JButton("뒤로가기");
+		JButton payButton = new JButton("결제하기");
+
+		bottomPanel.add(backButton);
+		bottomPanel.add(payButton);
+
+		add(bottomPanel, BorderLayout.SOUTH);
+	}
+
+	// 메뉴 버튼을 생성하는 공통 메서드
+	private JPanel createMenuPanel(String[] items) {
+		JPanel panel = new JPanel();
+		panel.setLayout(new GridLayout(0, 2, 10, 10)); // 2열, 자동 행 수
+		for (String item : items) {
+			panel.add(new JButton(item));
+		}
+		return panel;
+	}
+
+	public static void main(String[] args) {
+		SwingUtilities.invokeLater(new Runnable() {
+			@Override
+			public void run() {
+				new MenuTabbedUI().setVisible(true);
+			}
+		});
+	}
+}

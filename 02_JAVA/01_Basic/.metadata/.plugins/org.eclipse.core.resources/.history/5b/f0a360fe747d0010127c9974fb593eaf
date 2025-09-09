@@ -1,0 +1,11 @@
+package com.kh.io2;
+
+public class Run {
+
+	public static void main(String[] args) {
+		
+		//new ServerStream().fileSave();
+		new ServerStream().ObjectRead();
+	}
+
+}

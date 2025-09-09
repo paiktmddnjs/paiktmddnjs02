@@ -1,0 +1,31 @@
+package com.kh.example.gearrent;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
+public class Loan {
+
+	private String itemId;
+	private String memberId;
+	private LocalDate loanDate;// 대여일
+	private LocalDate dueDate; // 반납 예정일
+	private LocalDate returnedDate; // 실제 반납일(미반납 시 null)
+
+	public boolean isOverDue(LocalDate today) {
+
+		if (today > this.dueDate) {
+
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	public int overdueDays(LocalDate today) {
+
+		int daysBetween = ChronoUnit.DAYS.between(today, dueDate);
+		
+		
+		
+	}
+}
